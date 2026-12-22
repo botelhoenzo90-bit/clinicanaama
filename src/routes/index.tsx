@@ -1,5 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
+import { WoundImage } from "@/components/wound-image";
 import {
   Activity, ArrowRight, Bandage, Check, ChevronDown, CircleCheck, HeartPulse, MessageCircle, ShieldCheck, Stethoscope,
 } from "lucide-react";
@@ -177,7 +178,7 @@ function Index() {
 
       <section className="section home-care-section" id="atendimento-domiciliar"><div className="container center"><span className="eyebrow">ATENDIMENTO DOMICILIAR</span><h2>Ferida que não cicatriza? <em>Nós vamos até você!</em></h2><p className="home-care-lead">Cuidado profissional de enfermagem no conforto da sua casa, sem filas e sem deslocamento — com segurança para o paciente e tranquilidade para a família.</p><div className="home-care-grid">{[["🩹","Curativo domiciliar profissional","Avaliação da ferida, limpeza, escolha da cobertura adequada e troca de curativos com técnica e materiais especializados."],["💉","Aplicação de medicamentos em casa","Administração de medicações injetáveis e outras, conforme prescrição médica, com todo o cuidado e orientação."],["📋","Acompanhamento da evolução","Registro de cada etapa do tratamento e orientação à família sobre os cuidados entre as visitas."]].map(([icon,t,d])=><article className="home-care-card" key={t}><span className="home-care-icon" aria-hidden="true">{icon}</span><h3>{t}</h3><p>{d}</p></article>)}</div><button className="btn btn-primary" onClick={() => goWhatsapp("agendar um atendimento domiciliar")}><MessageCircle size={18}/> Agendar atendimento em casa</button></div></section>
 
-      <section className="section procedures-section" id="tratamentos"><div className="container"><div className="section-heading center"><span className="eyebrow">CUIDADOS DA CLÍNICA DOMICILIAR NAAMÃ</span><h2>Atenção especializada para cuidar de feridas com responsabilidade.</h2><p>Conheça os cuidados oferecidos pela Clínica Domiciliar Naamã. A conduta é definida de forma individual, conforme a avaliação e as necessidades de cada pessoa.</p></div><div className="procedure-window"><div className="procedure-track">{[...services,...services].map(({title,text,image,icon:Icon},i)=><article className="procedure-card maria-service-card" key={`${title}-${i}`}><img className="procedure-photo" src={image} alt={title} loading={i<services.length?"eager":"lazy"}/><div className="procedure-content"><div className="procedure-icon"><Icon size={21}/></div><h3>{title}</h3><p>{text}</p></div></article>)}</div></div><div className="section-action center"><button className="btn btn-primary" onClick={() => goWhatsapp("saber qual atendimento pode ser adequado para mim")}><MessageCircle size={18}/> Consultar sobre meu caso</button></div></div></section>
+      <section className="section procedures-section" id="tratamentos"><div className="container"><div className="section-heading center"><span className="eyebrow">CUIDADOS DA CLÍNICA DOMICILIAR NAAMÃ</span><h2>Atenção especializada para cuidar de feridas com responsabilidade.</h2><p>Conheça os cuidados oferecidos pela Clínica Domiciliar Naamã. A conduta é definida de forma individual, conforme a avaliação e as necessidades de cada pessoa.</p></div><div className="procedure-window"><div className="procedure-track">{[...services,...services].map(({title,text,image,icon:Icon},i)=><article className="procedure-card maria-service-card" key={`${title}-${i}`}><div className="procedure-photo wound-photo-frame"><WoundImage className="procedure-photo" src={image} alt={title} loading={i<services.length?"eager":"lazy"}/></div><div className="procedure-content"><div className="procedure-icon"><Icon size={21}/></div><h3>{title}</h3><p>{text}</p></div></article>)}</div></div><div className="section-action center"><button className="btn btn-primary" onClick={() => goWhatsapp("saber qual atendimento pode ser adequado para mim")}><MessageCircle size={18}/> Consultar sobre meu caso</button></div></div></section>
 
 
 
@@ -226,7 +227,7 @@ function Index() {
                       {item.stages.map((s, i) => (
                         <div className="before-after-photo" key={i}>
                           <span className={s.after ? "before-after-label after-label" : "before-after-label"}>{i + 1}. {s.label}</span>
-                          <img src={s.src} alt={`${item.title} — etapa ${i + 1}`} loading="lazy" />
+                          <WoundImage src={s.src} alt={`${item.title} — etapa ${i + 1}`} />
                         </div>
                       ))}
                     </div>
@@ -238,7 +239,7 @@ function Index() {
                 ) : item.single ? (
                   <div className="before-after-stack">
                     <div className="before-after-photo before-after-full" style={item.aspect ? { aspectRatio: item.aspect } : undefined}>
-                      <img src={item.single} alt={`Registro de acompanhamento: ${item.title}`} loading="lazy" />
+                      <WoundImage src={item.single} alt={`Registro de acompanhamento: ${item.title}`} />
                       {item.panels && <><span className="before-after-label">ANTES</span><span className="before-after-label after-label before-after-label-right">DEPOIS</span></>}
                       {item.badge && <span className="before-after-label">{item.badge}</span>}
                     </div>
@@ -252,11 +253,11 @@ function Index() {
                     <div className="before-after-images">
                       <div className="before-after-photo">
                         <span className="before-after-label">ANTES</span>
-                        <img src={item.before} alt={`${item.title} — antes`} loading="lazy" />
+                        <WoundImage src={item.before} alt={`${item.title} — antes`} />
                       </div>
                       <div className="before-after-photo">
                         <span className="before-after-label after-label">DEPOIS</span>
-                        <img src={item.after} alt={`${item.title} — depois`} loading="lazy" />
+                        <WoundImage src={item.after} alt={`${item.title} — depois`} />
                       </div>
                     </div>
                     <div className="before-after-card-copy">
