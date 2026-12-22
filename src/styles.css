@@ -840,7 +840,6 @@ body,.jt-site{background:#fffdf9;color:#25384a}
 @media(max-width:760px){.ba-wide-g,.ba-wide-h{grid-column:1;grid-row:auto}}
 
 /* Fotos clínicas: revelar individualmente, sem alterar a moldura. */
-.wound-photo-frame{position:relative;overflow:hidden}
 .wound-image.is-concealed{filter:blur(24px)}
 .wound-image-toggle{position:absolute;inset:0;z-index:3;display:flex;align-items:center;justify-content:center;width:100%;height:100%;padding:12px;border:0;background:rgba(11,65,104,.38);color:#fff;text-align:center}
 .wound-image-prompt{display:flex;flex-direction:column;align-items:center;gap:8px;padding:14px 12px;border-radius:14px;background:rgba(11,65,104,.92);box-shadow:0 4px 18px rgba(0,0,0,.16);font-size:12px;line-height:1.4}
